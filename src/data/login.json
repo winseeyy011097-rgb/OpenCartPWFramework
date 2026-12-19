@@ -1,0 +1,14 @@
+[
+{
+    "json_username": "wrong@open.com",
+    "json_password": "wrong123"
+},
+{
+    "json_username": "invalid@open.com",
+    "json_password": ""
+},
+{
+    "json_username": "mali@open.com",
+    "json_password": "wrong123"
+}
+]
