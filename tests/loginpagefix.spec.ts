@@ -25,15 +25,6 @@ test('user is able to login to app test', async ({ loginPage , homePage })=>{
     //expect pending
 })
 
-//DataDrivenApproach(optin 1) : sequence mode - 1 test is running w/ test data one by one
-test('login to app using wrong credentials with Data driven test', async ({ loginPage , testData })=>{
-        for(let row of testData){
-            await loginPage.doLogin(row.csv_username,row.csv_password)
-            expect(await loginPage.isInvalidLoginErrorDisplayed()).toBeTruthy();
-        }
-})
-
-//DataDrivenApproach(optin 2-better) : no fixture
     let testData = CsvHelper.readCsv('src/data/loginData.csv');
         for(let row of testData){
             test(`CSV - invalid login test - ${row.csv_username} - ${row.csv_password}`, async ({loginPage})=>{
@@ -41,17 +32,6 @@ test('login to app using wrong credentials with Data driven test', async ({ logi
                 expect(await loginPage.isInvalidLoginErrorDisplayed())
             })
         };
-
-    // // MS Excel should be licensed
-    // // xlsx format
-    // // maintenance
-    // let loginTestData = ExcelHelper.readExcel('src/data/OpenCartTestData.xlsx', 'login'); //yung login = sheetname yan
-    //     for(let row of loginTestData){
-    //         test(`Excel - invalid login test - ${row.xcl_username} - ${row.xcl_password}`, async ({loginPage})=>{
-    //             await loginPage.doLogin(row.csv_username,row.csv_password)
-    //             expect(await loginPage.isInvalidLoginErrorDisplayer())
-    //         })
-    //     }
 
     let loginJSONData = JsonHelper.readJson('src/data/login.json');
         for(let row of loginJSONData){

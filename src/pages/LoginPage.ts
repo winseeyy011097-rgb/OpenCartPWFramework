@@ -14,7 +14,7 @@ export class LoginPage extends BasePage{
     private readonly password: Locator
     private readonly loginBtn: Locator
     private readonly forgottenPasswordLink: Locator
-    private readonly logo: Locator
+    protected readonly logo: Locator
     private readonly loginErrorMessage: Locator
     //const... of the class: initialize the locators
     constructor(page: Page){
